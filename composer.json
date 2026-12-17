@@ -1,0 +1,26 @@
+{
+  "name": "krewire/php",
+  "description": "Modular, zero-dependency PHP libraries for the Krewire polyglot SDLC ecosystem",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "Krewire\\Core\\Errors\\": "core/errors/src/",
+      "Krewire\\Core\\Env\\": "core/env/src/",
+      "Krewire\\Core\\Log\\": "core/log/src/",
+      "Krewire\\Security\\": "security/http/src/",
+      "Krewire\\Web\\Http\\": "web/http/src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Krewire\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/run.php"
+  }
+}
