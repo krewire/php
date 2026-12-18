@@ -11,8 +11,7 @@
       "Krewire\\Core\\Errors\\": "core/errors/src/",
       "Krewire\\Core\\Env\\": "core/env/src/",
       "Krewire\\Core\\Log\\": "core/log/src/",
-      "Krewire\\Security\\": "security/http/src/",
-      "Krewire\\Web\\Http\\": "web/http/src/"
+      "Krewire\\Security\\": "security/http/src/"
     }
   },
   "autoload-dev": {
