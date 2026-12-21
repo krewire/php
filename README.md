@@ -36,4 +36,4 @@ composer test
 
 - [docs/index.md](docs/index.md) — Documentation hub
 - [docs/getting-started.md](docs/getting-started.md) — Quick start
-- [docs/modules.md](docs/modules.md) — Namespace reference
+- [docs/modules/index.md](docs/modules/index.md) — Namespace reference
