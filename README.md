@@ -1,15 +1,39 @@
-# Krewire PHP (`krewire/php`)
+# Krewire PHP Libraries (`krewire/php`)
 
-> **Modular, zero-dependency PHP libraries for the Krewire polyglot SDLC ecosystem.**
+> Layer 5 **Krewire Libraries** — zero-dependency PHP `>= 8.2` library package structured as `php/<module>/<submodule>/`, MIT licensed.
 
-## Packages (`Krewire\*`)
-- `Krewire\Core\Errors` (`core/errors`): `KrewireException` and `ErrorCode`
-- `Krewire\Core\Env` (`core/env`): `Env::get`, `Env::require`, `Env::resolveSecretRefs`
-- `Krewire\Core\Log` (`core/log`): Structured JSON `Logger`
-- `Krewire\Security` (`security/http`): `SafeGuard::safePath` and `SafeGuard::safeUrl`
+## Namespaces
 
-## Quality Gates
-```bash
-composer install
-composer test
+| Namespace | Path | Class |
+|---|---|---|
+| `Krewire\Core\Errors\` | `core/errors/src/` | `KrewireException` |
+| `Krewire\Core\Env\` | `core/env/src/` | `Env` |
+| `Krewire\Core\Log\` | `core/log/src/` | `Logger` |
+| `Krewire\Security\` | `security/http/src/` | `SafeGuard` |
+
+## Installation
+
+```json
+{
+  "repositories": [
+    { "type": "composer", "url": "https://pkg.krewire.com/php/packages.json" }
+  ]
+}
 ```
+
+```bash
+composer require krewire/php
+```
+
+## Test
+
+```bash
+composer test
+# or: php tests/run.php
+```
+
+## Documentation
+
+- [docs/index.md](docs/index.md) — Documentation hub
+- [docs/getting-started.md](docs/getting-started.md) — Quick start
+- [docs/modules.md](docs/modules.md) — Namespace reference
