@@ -1,0 +1,17 @@
+# Krewire PHP Libraries (llms.txt)
+
+> Layer 5 Krewire Libraries: zero-dependency PHP `>= 8.2` library (`krewire/php`, `declare(strict_types=1)`, MIT).
+
+## Namespaces
+- `Krewire\Core\Config\` (`core/config/src/`): `Config::expandSecrets`
+- `Krewire\Core\Errors\` (`core/errors/src/`): `ErrorCode`, `KrewireException`
+- `Krewire\Core\Env\` (`core/env/src/`): `Env`
+- `Krewire\Core\Log\` (`core/log/src/`): `Logger`
+- `Krewire\Security\` (`security/http/src/`): `SafeGuard`
+- `Krewire\Security\Validation\` (`security/validation/src/`): `Validator`
+- `Krewire\Web\` (`web/src/`): `HttpClient` with `SafeGuard::safeUrl`
+- `Krewire\Mcp\` (`mcp/src/`): `McpClient` (JSON-RPC 2.0)
+
+## Commands
+- `composer dump-autoload`
+- `composer test`
