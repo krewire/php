@@ -9,8 +9,10 @@ use Krewire\Core\Env\Env;
 use Krewire\Core\Errors\ErrorCode;
 use Krewire\Core\Errors\KrewireException;
 use Krewire\Core\Log\Logger;
+use Krewire\Mcp\McpClient;
 use Krewire\Security\SafeGuard;
 use Krewire\Security\Validation\Validator;
+use Krewire\Web\HttpClient;
 
 function assertTrue(bool $cond, string $msg): void
 {
@@ -66,5 +68,23 @@ try {
     $badEmail = true;
 }
 assertTrue($badEmail, 'Validator::email rejects invalid email');
+
+$http = new HttpClient();
+$blockedHttp = false;
+try {
+    $http->getJson('http://127.0.0.1:8080/health');
+} catch (KrewireException) {
+    $blockedHttp = true;
+}
+assertTrue($blockedHttp, 'HttpClient blocks loopback by default');
+
+$mcp = new McpClient('http://127.0.0.1:8080/mcp', $http);
+$blockedMcp = false;
+try {
+    $mcp->listTools();
+} catch (KrewireException) {
+    $blockedMcp = true;
+}
+assertTrue($blockedMcp, 'McpClient enforces SafeGuard via HttpClient');
 
 echo "ALL_PHP_TESTS_PASSED\n";

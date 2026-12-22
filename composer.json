@@ -12,8 +12,10 @@
       "Krewire\\Core\\Errors\\": "core/errors/src/",
       "Krewire\\Core\\Env\\": "core/env/src/",
       "Krewire\\Core\\Log\\": "core/log/src/",
+      "Krewire\\Mcp\\": "mcp/src/",
       "Krewire\\Security\\": "security/http/src/",
-      "Krewire\\Security\\Validation\\": "security/validation/src/"
+      "Krewire\\Security\\Validation\\": "security/validation/src/",
+      "Krewire\\Web\\": "web/src/"
     }
   },
   "autoload-dev": {

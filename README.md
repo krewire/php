@@ -12,6 +12,8 @@
 | `Krewire\Core\Log\` | `core/log/src/` | `Logger` |
 | `Krewire\Security\` | `security/http/src/` | `SafeGuard` |
 | `Krewire\Security\Validation\` | `security/validation/src/` | `Validator` |
+| `Krewire\Web\` | `web/src/` | `HttpClient` |
+| `Krewire\Mcp\` | `mcp/src/` | `McpClient` |
 
 ## Installation
 
