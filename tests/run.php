@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use Krewire\Core\Config\Config;
 use Krewire\Core\Env\Env;
 use Krewire\Core\Errors\ErrorCode;
 use Krewire\Core\Errors\KrewireException;
 use Krewire\Core\Log\Logger;
 use Krewire\Security\SafeGuard;
+use Krewire\Security\Validation\Validator;
 
 function assertTrue(bool $cond, string $msg): void
 {
@@ -48,5 +50,21 @@ try {
 }
 assertTrue($ssrf, 'SafeGuard::safeUrl blocks loopback');
 assertTrue(SafeGuard::safeUrl('https://go.krewire.com/core/errors') === 'https://go.krewire.com/core/errors', 'SafeGuard::safeUrl allows public');
+
+$expanded = Config::expandSecrets(['auth' => ['token' => 'Bearer ${env:TOK}'], 'retries' => 3], ['TOK' => 'abc']);
+assertTrue($expanded['auth']['token'] === 'Bearer abc' && $expanded['retries'] === 3, 'Config::expandSecrets');
+
+assertTrue(Validator::requireNonEmpty('name', '  ada  ') === 'ada', 'Validator::requireNonEmpty');
+Validator::minLength('pw', 'secret', 4);
+Validator::maxLength('code', 'abc', 3);
+Validator::email('email', 'ada@example.com');
+Validator::inRange('port', 8080, 1, 65535);
+$badEmail = false;
+try {
+    Validator::email('email', 'bad-email');
+} catch (KrewireException) {
+    $badEmail = true;
+}
+assertTrue($badEmail, 'Validator::email rejects invalid email');
 
 echo "ALL_PHP_TESTS_PASSED\n";

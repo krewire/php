@@ -8,10 +8,12 @@
   },
   "autoload": {
     "psr-4": {
+      "Krewire\\Core\\Config\\": "core/config/src/",
       "Krewire\\Core\\Errors\\": "core/errors/src/",
       "Krewire\\Core\\Env\\": "core/env/src/",
       "Krewire\\Core\\Log\\": "core/log/src/",
-      "Krewire\\Security\\": "security/http/src/"
+      "Krewire\\Security\\": "security/http/src/",
+      "Krewire\\Security\\Validation\\": "security/validation/src/"
     }
   },
   "autoload-dev": {
