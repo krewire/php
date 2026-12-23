@@ -8,6 +8,7 @@
   },
   "autoload": {
     "psr-4": {
+      "Krewire\\Core\\Bridge\\": "core/bridge/src/",
       "Krewire\\Core\\Config\\": "core/config/src/",
       "Krewire\\Core\\Errors\\": "core/errors/src/",
       "Krewire\\Core\\Env\\": "core/env/src/",
