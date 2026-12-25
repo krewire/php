@@ -1,39 +1,35 @@
 # Krewire PHP Libraries (`krewire/php`)
 
-> Layer 5 **Krewire Libraries** — zero-dependency PHP `>= 8.2` library package structured as `php/<module>/<submodule>/`, MIT licensed.
+> Layer 5 **Krewire Libraries** — zero-dependency PHP `>= 8.2` library mirroring `go/`'s 18-module architecture, MIT licensed.
 
-## Namespaces
+## Modules (18 PSR-4 domains)
 
-| Namespace | Path | Class |
+| Namespace | Path | Description |
 |---|---|---|
-| `Krewire\Core\Config\` | `core/config/src/` | `Config` |
-| `Krewire\Core\Errors\` | `core/errors/src/` | `KrewireException` |
-| `Krewire\Core\Env\` | `core/env/src/` | `Env` |
-| `Krewire\Core\Log\` | `core/log/src/` | `Logger` |
-| `Krewire\Security\` | `security/http/src/` | `SafeGuard` |
-| `Krewire\Security\Validation\` | `security/validation/src/` | `Validator` |
-| `Krewire\Web\` | `web/src/` | `HttpClient` |
-| `Krewire\Mcp\` | `mcp/src/` | `McpClient` |
-
-## Installation
-
-```json
-{
-  "repositories": [
-    { "type": "composer", "url": "https://pkg.krewire.com/php/packages.json" }
-  ]
-}
-```
-
-```bash
-composer require krewire/php
-```
+| `Krewire\Ai\` | `ai/src/` | AI message and prompt contracts |
+| `Krewire\App\` | `app/src/` | Composite application lifecycle container |
+| `Krewire\Async\` | `async/src/` | Retry resilience helpers |
+| `Krewire\Cache\` | `cache/src/` | In-memory TTL cache store |
+| `Krewire\Config\` | `config/src/` | Typed config loader (`defaults < overrides < env`) |
+| `Krewire\Core\{Bridge,Config,Env,Errors,Log}\` | `core/*/src/` | Bridge, secret expansion, env, exceptions, logger |
+| `Krewire\Data\` | `data/src/` | In-memory repository contract |
+| `Krewire\Infra\` | `infra/src/` | Declarative state drift diff |
+| `Krewire\Mcp\` | `mcp/src/` | JSON-RPC 2.0 MCP client |
+| `Krewire\Messaging\` | `messaging/src/` | In-process event bus |
+| `Krewire\Observability\` | `observability/src/` | Health probe registry |
+| `Krewire\Runtime\` | `runtime/src/` | Topological DAG planner |
+| `Krewire\Security\{,Validation}\` | `security/*/src/` | Path/URL safety checks and field validation |
+| `Krewire\Testing\` | `testing/src/` | Deterministic fake clock |
+| `Krewire\Tui\` | `tui/src/` | ANSI stripping and terminal helpers |
+| `Krewire\Ui\` | `ui/src/` | Safe HTML escaping and element rendering |
+| `Krewire\Util\` | `util/src/` | Slug and pagination helpers |
+| `Krewire\Web\` | `web/src/` | Typed JSON `HttpClient` |
 
 ## Test
 
 ```bash
+composer dump-autoload
 composer test
-# or: php tests/run.php
 ```
 
 ## Documentation

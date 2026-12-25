@@ -16,7 +16,21 @@
       "Krewire\\Mcp\\": "mcp/src/",
       "Krewire\\Security\\": "security/http/src/",
       "Krewire\\Security\\Validation\\": "security/validation/src/",
-      "Krewire\\Web\\": "web/src/"
+      "Krewire\\Web\\": "web/src/",
+      "Krewire\\Util\\": "util/src/",
+      "Krewire\\Config\\": "config/src/",
+      "Krewire\\Cache\\": "cache/src/",
+      "Krewire\\Async\\": "async/src/",
+      "Krewire\\Data\\": "data/src/",
+      "Krewire\\Messaging\\": "messaging/src/",
+      "Krewire\\Observability\\": "observability/src/",
+      "Krewire\\Infra\\": "infra/src/",
+      "Krewire\\Runtime\\": "runtime/src/",
+      "Krewire\\Ai\\": "ai/src/",
+      "Krewire\\Testing\\": "testing/src/",
+      "Krewire\\Tui\\": "tui/src/",
+      "Krewire\\Ui\\": "ui/src/",
+      "Krewire\\App\\": "app/src/"
     }
   },
   "autoload-dev": {

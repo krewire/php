@@ -87,4 +87,37 @@ try {
 }
 assertTrue($blockedMcp, 'McpClient enforces SafeGuard via HttpClient');
 
+
+assertTrue(\Krewire\Util\Util::slugify('Hello Krewire! ') === 'hello-krewire', 'Util::slugify');
+assertTrue(\Krewire\Util\Util::paginate([1, 2, 3, 4], 2, 2)['items'] === [3, 4], 'Util::paginate');
+assertTrue(\Krewire\Config\Loader::load(['port' => 8080, 'debug' => false], [], ['KRW_PORT' => '9090', 'KRW_DEBUG' => 'true']) === ['port' => 9090, 'debug' => true], 'Config\Loader::load');
+$cache = new \Krewire\Cache\MemoryCache();
+$cache->set('k', 'v', 100);
+assertTrue($cache->get('k', 50) === 'v' && $cache->get('k', 100) === null, 'MemoryCache TTL');
+$n = 0;
+assertTrue(\Krewire\Async\Resilience::retry(2, static function () use (&$n): string { if (++$n < 2) throw new \RuntimeException('x'); return 'ok'; }) === 'ok', 'Resilience::retry');
+$repo = new \Krewire\Data\MemoryRepository();
+$repo->put('1', 'alpha');
+assertTrue($repo->get('1') === 'alpha' && $repo->count() === 1 && $repo->delete('1'), 'MemoryRepository');
+$bus = new \Krewire\Messaging\EventBus();
+$seen = [];
+$bus->subscribe('t', static function (mixed $v) use (&$seen): void { $seen[] = $v; });
+$bus->publish('t', 'hi');
+assertTrue($seen === ['hi'], 'EventBus');
+$health = new \Krewire\Observability\HealthRegistry();
+$health->record('db', true);
+assertTrue($health->report()['ok'] === true, 'HealthRegistry');
+assertTrue(count(\Krewire\Infra\Planner::diff(['a', 'b'], ['b', 'c'])) === 3, 'Infra\Planner::diff');
+assertTrue(\Krewire\Runtime\Workgraph::topoSort(['app' => ['core'], 'core' => []]) === ['core', 'app'], 'Workgraph::topoSort');
+assertTrue(\Krewire\Ai\Message::user('hi')->content === 'hi', 'Ai\Message');
+$clk = new \Krewire\Testing\FakeClock(10);
+$clk->advance(5);
+assertTrue($clk->now() === 15, 'Testing\FakeClock');
+assertTrue(\Krewire\Tui\Term::stripAnsi("\x1b[32mok\x1b[0m") === 'ok', 'Tui\Term::stripAnsi');
+assertTrue(\Krewire\Ui\Html::element('span', '<a>') === '<span>&lt;a&gt;</span>', 'Ui\Html::element');
+$app = new \Krewire\App\Application('demo');
+$app->register('http');
+$app->boot();
+assertTrue($app->state === 'booted' && $app->providers() === ['http'], 'App\Application');
+
 echo "ALL_PHP_TESTS_PASSED\n";
